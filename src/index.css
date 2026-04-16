@@ -1,0 +1,143 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #050505;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(0, 212, 255, 0.08), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(176, 38, 255, 0.08), transparent 26%),
+    #050505;
+  color: #e6e6e6;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+}
+
+::selection {
+  background: rgba(0, 212, 255, 0.25);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 212, 255, 0.6), rgba(176, 38, 255, 0.6));
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(0, 212, 255, 0.8), rgba(176, 38, 255, 0.8));
+}
+
+button, a {
+  transition: all 0.3s ease;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #f5f5f5 0%, #93dfff 45%, #b38cff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glitch-text {
+  position: relative;
+  text-shadow: 0 0 12px rgba(0, 212, 255, 0.15);
+}
+
+.boot-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.25em;
+  background: rgba(255, 255, 255, 0.92);
+  vertical-align: -0.1em;
+  animation: boot-blink 0.8s steps(2, start) infinite;
+}
+
+.boot-noise {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 3px 3px, 3px 3px;
+  mix-blend-mode: screen;
+}
+
+.boot-flicker {
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.08), transparent 50%);
+  animation: boot-flicker 1.7s steps(2, end) infinite;
+}
+
+.scanline {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px
+  );
+  background-size: 100% 4px;
+  opacity: 0.16;
+  mix-blend-mode: screen;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.45);
+}
+
+.section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+}
+
+@keyframes boot-blink {
+  0%, 45% { opacity: 0; }
+  46%, 100% { opacity: 1; }
+}
+
+@keyframes boot-flicker {
+  0% { opacity: 0.08; }
+  5% { opacity: 0.24; }
+  7% { opacity: 0.1; }
+  16% { opacity: 0.2; }
+  32% { opacity: 0.12; }
+  49% { opacity: 0.22; }
+  71% { opacity: 0.1; }
+  100% { opacity: 0.18; }
+}
+
+@media (max-width: 768px) {
+  .section {
+    min-height: auto;
+    padding: 56px 20px;
+  }
+}
